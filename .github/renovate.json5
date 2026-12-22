@@ -10,6 +10,13 @@
   timezone: 'Europe/Zurich',
   schedule: ['before 6am on monday'],
   prConcurrentLimit: 5,
+  // Only on the 1st of the month: weekly would add one more PR every week.
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ['* 0-5 1 * *'],
+  },
+  // Security fixes ignore the schedule. OSV, because GitHub's own alerts are off for this repo.
+  osvVulnerabilityAlerts: true,
   labels: ['dependencies'],
 
   // Every PR lands in my assigned and review-requested lists, auto-merged ones included.
@@ -20,10 +27,16 @@
   // Auto-merged rules wait until a release is 3 days old, so a broken or compromised one can
   // be yanked first. Updates without a release date (some digests) are not held back forever.
   packageRules: [
+    // Majors only open once ticked in the Dependency Dashboard issue.
+    {
+      matchUpdateTypes: ['major'],
+      dependencyDashboardApproval: true,
+    },
     // Tooling: only needs the PR checks (type-check, lint, tests, build) to stay green.
+    // `resolutions` holds Vite a second time: without it Vite gets a PR of its own.
     {
       matchManagers: ['npm'],
-      matchDepTypes: ['devDependencies'],
+      matchDepTypes: ['devDependencies', 'resolutions'],
       matchUpdateTypes: ['minor', 'patch'],
       groupName: 'dev dependencies',
       automerge: true,

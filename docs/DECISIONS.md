@@ -979,3 +979,16 @@ Clean verify: 594 tests, 0 Checkstyle violations, no compiler warnings; frontend
 - `AppButton` takes `href` for a link outside the app. A new username reaches this app with the
   next token (`username` claim); an email change signs out everywhere, so the next request here
   goes through the usual session-expired login.
+
+## 2026-12-22 — Orchestrator (all open updates at once)
+
+- **Fresh `yarn.lock`** instead of merging the open PRs one by one: it also moves the packages
+  nobody lists by name, where all 11 of the audit's high findings were. The 5 moderate ones left
+  come in through `@vue/test-utils` (`js-beautify`) and only run in tests.
+- **TypeScript 7 still held back** (tried 7.1.2): `vue-tsc` cannot load it and `typescript-eslint`
+  refuses to start, so Renovate stays limited to `<7`.
+- **Renovate stays weekly** (Monday before 6am), the human's choice; the groups and the auto-merge
+  rules from 2026-10-31 stay too. Added, as proposed in this update: a lockfile refresh on the 1st
+  of the month, majors only once ticked in the Dependency Dashboard, and security fixes at any time.
+- **`resolutions` belongs to the dev group.** Vite is listed there a second time, which gave it a PR
+  of its own next to the grouped one.
