@@ -992,3 +992,8 @@ Clean verify: 594 tests, 0 Checkstyle violations, no compiler warnings; frontend
   of the month, majors only once ticked in the Dependency Dashboard, and security fixes at any time.
 - **`resolutions` belongs to the dev group.** Vite is listed there a second time, which gave it a PR
   of its own next to the grouped one.
+
+## 2026-12-23 — Orchestrator (Renovate majors: the human's request)
+
+- **Major updates open their PR by themselves again**, on the weekly schedule. Ticking them in the
+  Dependency Dashboard first, added on 2026-12-22, was a manual step the human does not want.
